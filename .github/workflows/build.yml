@@ -2,7 +2,7 @@ name: Build iOS App
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-lastest
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
