@@ -1,5 +1,5 @@
 name: Build iOS App
-on: [push]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: macos-14
@@ -11,11 +11,11 @@ jobs:
         run: xcodegen generate
       - name: Build App
         run: |
-          xcodebuild -project KreadProbe.xcodeproj -scheme KreadProbe -sdk iphoneos -configuration Debug CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ENABLE_DEBUG_DYLIB=NO build
+          xcodebuild -project KreadProbe.xcodeproj -scheme KreadProbe -sdk iphoneos -configuration Debug CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ENABLE_DEBUG_DYLIB=NO -derivedDataPath ./build build
       - name: Create IPA
         run: |
           mkdir Payload
-          cp -r build/Debug-iphoneos/KreadProbe.app Payload/
+          cp -r ./build/Build/Products/Debug-iphoneos/KreadProbe.app Payload/
           zip -r KreadProbe.ipa Payload
       - name: Upload IPA
         uses: actions/upload-artifact@v4
